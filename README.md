@@ -23,6 +23,24 @@ docker compose down
 
 Обычная остановка сохраняет базу. Сохраните созданный `.env` вместе с локальными томами. Порты сайта и шлюза привязаны к loopback.
 
+### Запуск для просмотра каталога
+
+Если база уже заполнена, для поиска и сравнения достаточно запустить веб-сервис и его зависимости. Из остановленного состояния выполните:
+
+```sh
+docker compose up -d --wait web
+```
+
+Если полный стенд уже запущен, дождитесь завершения текущего импорта и остановите фоновые службы:
+
+```sh
+docker compose stop -t 120 beat dispatcher
+docker compose stop -t 120 worker catalog-importer repositories-importer security-importer
+docker compose stop rabbitmq redis
+```
+
+Сайт показывает сохранённые данные. Чтобы возобновить фоновые задания и обновление сведений из PyPI, GitHub и OSV, выполните `docker compose up -d --wait`.
+
 ## Разработка и проверки
 
 [Команда проекта и цикл QA → ревью → исправление](docx/SUBAGENTS.md).

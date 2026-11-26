@@ -294,7 +294,8 @@ services:
       context: .
       dockerfile: infra/node.Dockerfile
     init: true
-    command: ["pnpm", "--filter", "@radar/gateway", "start"]
+    working_dir: /app/gateway
+    command: ["./node_modules/.bin/hive-gateway", "supergraph"]
     environment:
       SITE_URL: ${SITE_URL:-}
     networks: [edge, backend]
@@ -320,7 +321,8 @@ services:
       context: .
       dockerfile: infra/node.Dockerfile
     init: true
-    command: ["pnpm", "--filter", "@radar/web", "dev"]
+    working_dir: /app/apps/web
+    command: ["./node_modules/.bin/next", "dev", "--hostname", "0.0.0.0"]
     networks: [edge]
     environment:
       GRAPHQL_URL: http://gateway:4000/graphql
